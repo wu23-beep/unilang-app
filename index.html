@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="light">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>UniLang - Multi-Lingual Study Platform</title>
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Hanken+Grotesk:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    
+    <style>
+        /* Global Base Styles */
+        body {
+            min-height: max(884px, 100dvh);
+            overflow-x: hidden;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+        }
+
+        /* Active styling for Material Symbols */
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Specific styles extracted from mockups */
+        @keyframes radar-pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        @keyframes radar-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .radar-line {
+            background: linear-gradient(90deg, rgba(71, 100, 95, 0.4) 0%, rgba(71, 100, 95, 0) 100%);
+            transform-origin: left center;
+        }
+        .scanning-glow {
+            box-shadow: 0 0 20px rgba(174, 205, 199, 0.3);
+        }
+        
+        .paper-dashed-border {
+            background-image: linear-gradient(to right, #c1c8c6 50%, rgba(255,255,255,0) 0%);
+            background-position: bottom;
+            background-size: 10px 1px;
+            background-repeat: repeat-x;
+        }
+        
+        .paper-texture {
+            background-image: radial-gradient(#c1c8c6 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            background-color: #f8faf9;
+        }
+        
+        .binder-rings {
+            background-image: radial-gradient(circle, #717977 2px, transparent 3px);
+            background-size: 100% 40px;
+        }
+
+        .stamp-effect {
+            transform: rotate(-12deg);
+            border: 4px solid #ba1a1a;
+            color: #ba1a1a;
+            padding: 4px 12px;
+            font-weight: 900;
+            text-transform: uppercase;
+            opacity: 0.8;
+            mask-image: radial-gradient(circle, black 50%, rgba(0, 0, 0, 0.5) 100%);
+        }
+
+        .custom-shadow {
+            box-shadow: 0 8px 32px -4px rgba(25, 28, 28, 0.04);
+        }
+
+        /* For the stack cards in Library */
+        .stack-card-1 { transform: rotate(-1deg); z-index: 10; }
+        .stack-card-2 { transform: translateY(8px) rotate(1deg); z-index: 5; }
+        .stack-card-3 { transform: translateY(16px) rotate(-0.5deg); z-index: 1; }
+        
+        /* Highlight styles */
+        .highlight-mint {
+            background: linear-gradient(120deg, rgba(207, 255, 212, 0.4) 0%, rgba(207, 255, 212, 0.8) 100%);
+            padding: 0 4px;
+            border-radius: 2px;
+        }
+        
+        .highlighter {
+            background: linear-gradient(180deg, transparent 60%, #CFFFD4 60%);
+        }
+
+        .scribble-correction {
+            font-family: 'Be Vietnam Pro', cursive;
+            color: #ba1a1a;
+            transform: rotate(-2deg);
+        }
+        
+        /* Fade transition */
+        .fade-enter {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .fade-enter-active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 300ms ease-out, transform 300ms ease-out;
+        }
+
+        /* AI Tutor Floating Bubble & Panel Styles */
+        @keyframes orb-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(74, 103, 98, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(74, 103, 98, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(74, 103, 98, 0); }
+        }
+        .ai-orb-active {
+            animation: orb-pulse 2s infinite;
+        }
+        .slide-panel {
+            transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms ease;
+        }
+        .slide-panel.closed {
+            transform: translateX(100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .slide-panel.open {
+            transform: translateX(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        /* Flip Book Animation for RAG Search */
+        .book-container {
+            perspective: 1000px;
+        }
+        @keyframes pageFlip {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(-180deg); }
+        }
+        .flipping-page {
+            transform-origin: left center;
+            animation: pageFlip 1.2s infinite ease-in-out;
+        }
+        /* Polaroid Card Effect */
+        .polaroid-card {
+            background: #ffffff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08), 0 2px 5px rgba(0,0,0,0.03);
+            border-radius: 4px;
+            padding: 16px;
+            padding-bottom: 24px;
+            transform: rotate(-2deg);
+        }
+    </style>
+
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#0a1f1c",
+                        "on-tertiary-container": "#cce3dd",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#c4e4dd",
+                        "background": "#f8faf9",
+                        "on-background": "#191c1c",
+                        "on-primary-fixed": "#02201c",
+                        "primary-fixed": "#c9e9e3",
+                        "secondary": "#59605e",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#3a4e4a",
+                        "tertiary-fixed": "#d0e7e1",
+                        "inverse-primary": "#aecdc7",
+                        "surface-tint": "#47645f",
+                        "on-secondary-fixed": "#161d1b",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2e3131",
+                        "error": "#ba1a1a",
+                        "on-surface": "#191c1c",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e1e3e2",
+                        "surface-dim": "#d8dada",
+                        "on-secondary-container": "#5d6462",
+                        "on-secondary-fixed-variant": "#414846",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e1e3e2",
+                        "tertiary-container": "#516661",
+                        "primary-container": "#4a6762",
+                        "outline": "#717977",
+                        "on-primary-fixed-variant": "#2f4c47",
+                        "surface-bright": "#f8faf9",
+                        "primary-fixed-dim": "#aecdc7",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eceeed",
+                        "secondary-fixed": "#dde4e1",
+                        "surface-container-high": "#e6e9e8",
+                        "on-tertiary-fixed-variant": "#364b47",
+                        "secondary-fixed-dim": "#c1c8c5",
+                        "primary": "#324f4a",
+                        "surface-container-low": "#f2f4f3",
+                        "tertiary-fixed-dim": "#b5cbc6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#414847",
+                        "secondary-container": "#dae1de",
+                        "inverse-on-surface": "#eff1f0",
+                        "surface": "#f8faf9",
+                        "outline-variant": "#c1c8c6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "element-gap": "16px",
+                        "container-padding": "20px",
+                        "unit": "4px",
+                        "gutter": "12px",
+                        "section-margin": "32px"
+                    },
+                    "fontFamily": {
+                        "correction-style": ["Be Vietnam Pro"],
+                        "body-md": ["Noto Sans TC"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-md": ["Noto Sans TC"],
+                        "body-lg": ["Noto Sans TC"],
+                        "display-lg": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "correction-style": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "34px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "display-lg": ["32px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+
+    <!-- Top AppBar -->
+    <header class="bg-surface-bright sticky top-0 z-50 border-b border-dashed border-outline-variant transition-colors duration-300">
+        <div class="flex justify-between items-center px-container-padding h-16 w-full max-w-7xl mx-auto">
+            <div class="flex items-center gap-4">
+                <button class="text-primary hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 duration-150">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <h1 class="text-headline-md font-headline-md font-bold text-primary">UniLang</h1>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="top-bar-badge" class="text-on-primary-fixed-variant bg-tertiary-fixed rounded-full px-4 py-1 font-label-sm text-label-sm uppercase tracking-wider transition-all duration-300">TOEIC</span>
+                <span class="material-symbols-outlined text-primary cursor-pointer hidden" id="top-bar-notification">notifications</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="app-container" class="max-w-4xl mx-auto pt-8 fade-enter-active">
+        <!-- Content will be injected here via app.js -->
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-bright border-t border-dashed border-outline-variant shadow-sm flex justify-around items-center px-4 pb-4 pt-2">
+        <button data-route="sprint" class="nav-item flex flex-col items-center justify-center text-on-secondary-container p-2 hover:bg-surface-container-low transition-all active:-translate-y-1 duration-200 w-16">
+            <span class="material-symbols-outlined icon">timer</span>
+            <span class="font-label-sm text-label-sm mt-1">Sprint</span>
+        </button>
+        <button data-route="practice" class="nav-item flex flex-col items-center justify-center text-on-secondary-container p-2 hover:bg-surface-container-low transition-all active:-translate-y-1 duration-200 w-16">
+            <span class="material-symbols-outlined icon">school</span>
+            <span class="font-label-sm text-label-sm mt-1">Practice</span>
+        </button>
+        <button data-route="review" class="nav-item flex flex-col items-center justify-center text-on-secondary-container p-2 hover:bg-surface-container-low transition-all active:-translate-y-1 duration-200 w-16">
+            <span class="material-symbols-outlined icon">edit_note</span>
+            <span class="font-label-sm text-label-sm mt-1">Review</span>
+        </button>
+        <button data-route="library" class="nav-item flex flex-col items-center justify-center text-on-secondary-container p-2 hover:bg-surface-container-low transition-all active:-translate-y-1 duration-200 w-16">
+            <span class="material-symbols-outlined icon">menu_book</span>
+            <span class="font-label-sm text-label-sm mt-1">Library</span>
+        </button>
+        <button data-route="profile" class="nav-item flex flex-col items-center justify-center text-on-secondary-container p-2 hover:bg-surface-container-low transition-all active:-translate-y-1 duration-200 w-16">
+            <span class="material-symbols-outlined icon">person</span>
+            <span class="font-label-sm text-label-sm mt-1">Profile</span>
+        </button>
+    </nav>
+
+    <!-- Visual Polish: Paper Texture Overlay -->
+    <div class="fixed inset-0 pointer-events-none opacity-5 mix-blend-multiply z-[100]" style="background-image: url('https://www.transparenttextures.com/patterns/notebook.png');">
+    </div>
+
+    <!-- ========================================== -->
+    <!-- AI Agent & RAG UI Components               -->
+    <!-- ========================================== -->
+
+    <!-- Floating AI Tutor Bubble -->
+    <div id="ai-tutor-bubble" class="fixed bottom-24 right-6 z-[60] cursor-pointer flex items-center justify-center bg-primary text-on-primary w-14 h-14 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-all ai-orb-active group">
+        <span class="material-symbols-outlined text-[28px] group-hover:rotate-12 transition-transform duration-200">face</span>
+        <!-- Imbalance Badge alert indicator -->
+        <span id="ai-nudge-badge" class="absolute -top-1 -right-1 bg-error text-on-error w-4 h-4 rounded-full flex items-center justify-center font-bold text-[9px] animate-bounce hidden">1</span>
+    </div>
+
+    <!-- AI Tutor Consultation Slide-over Panel -->
+    <div id="ai-tutor-panel" class="fixed inset-y-0 right-0 w-full max-w-md bg-surface-bright shadow-2xl border-l border-outline-variant z-[70] flex flex-col slide-panel closed transition-all duration-300">
+        <!-- Panel Header -->
+        <div class="p-6 bg-surface-container border-b border-dashed border-outline-variant flex justify-between items-center shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="relative w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-white text-xl">face</span>
+                    <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-[#4caf50] border-2 border-surface-bright rounded-full"></span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-on-surface text-lg">UniLang 智慧 AI 導師</h3>
+                    <p class="text-xs text-secondary font-label-sm uppercase tracking-wider">Tutor Agent & RAG</p>
+                </div>
+            </div>
+            <button onclick="window.app.toggleAITutor(false)" class="text-on-surface-variant hover:text-error transition-colors p-1 rounded-full hover:bg-surface-container-high">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <!-- Panel Body (Scrollable) -->
+        <div class="flex-grow overflow-y-auto p-6 space-y-6">
+            <!-- Part 1: Tutor Nudges & Imbalance Advisor -->
+            <div class="bg-primary-fixed/20 border border-primary/20 p-5 rounded-2xl relative overflow-hidden shadow-sm">
+                <div class="absolute -right-4 -bottom-4 opacity-5 text-primary">
+                    <span class="material-symbols-outlined text-[90px]">face</span>
+                </div>
+                <h4 class="font-bold text-primary mb-2 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg fill">tips_and_updates</span>
+                    導師的學習建議
+                </h4>
+                <p id="ai-nudge-message" class="text-on-primary-fixed-variant font-medium leading-relaxed text-sm">
+                    正在分析您的學習進度...
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <button onclick="window.app.toggleAITutor(false); window.app.navigate('practice');" class="px-4 py-2 bg-primary text-on-primary text-xs font-bold rounded-lg hover:opacity-90 active:scale-95 transition-all">
+                        開始練習
+                    </button>
+                    <!-- Trigger weakness quiz simulation -->
+                    <button onclick="window.app.simulateWeakness()" class="px-4 py-2 border border-primary text-primary text-xs font-bold rounded-lg hover:bg-surface-container-low active:scale-95 transition-all">
+                        模擬連續錯3題 (使役動詞)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Part 2: RAG Authority Search Interface -->
+            <div class="space-y-4">
+                <h4 class="font-bold text-tertiary flex items-center gap-2 border-b border-dashed border-outline-variant pb-2">
+                    <span class="material-symbols-outlined">menu_book</span>
+                    RAG 權威文法書諮詢
+                </h4>
+                <p class="text-xs text-on-surface-variant leading-relaxed">
+                    輸入您想了解的文法或單字，AI 將翻閱後台《多益金色文法聖經》、《日檢文法書》等權威書籍進行防呆解答：
+                </p>
+                
+                <!-- Query Input -->
+                <div class="flex gap-2">
+                    <input type="text" id="rag-query-input" placeholder="例如: Although vs Despite..." class="flex-1 px-4 py-2.5 bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none text-sm transition-all">
+                    <button onclick="window.app.queryRAG()" class="bg-primary text-on-primary px-4 py-2.5 rounded-xl flex items-center justify-center shadow-sm hover:opacity-90 active:scale-95 transition-all">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+                </div>
+
+                <!-- RAG Query Quick Presets -->
+                <div class="space-y-2">
+                    <p class="text-[11px] font-bold text-outline font-label-sm uppercase tracking-wide">快速諮詢範例：</p>
+                    <button onclick="window.app.queryRAG('Although 還是 Despite')" class="w-full text-left p-3 bg-surface-container-low hover:bg-surface-container-high rounded-xl border border-outline-variant/30 text-xs text-on-surface-variant flex items-center justify-between group transition-colors">
+                        <span>💡 這題多益為什麼不能選 Although 只能選 Despite？</span>
+                        <span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+                    </button>
+                    <button onclick="window.app.queryRAG('うちに あいだに')" class="w-full text-left p-3 bg-surface-container-low hover:bg-surface-container-high rounded-xl border border-outline-variant/30 text-xs text-on-surface-variant flex items-center justify-between group transition-colors">
+                        <span>💡 日檢 N3 的 うちに 和 あいだに 差在哪？</span>
+                        <span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+                    </button>
+                    <button onclick="window.app.queryRAG('implement')" class="w-full text-left p-3 bg-surface-container-low hover:bg-surface-container-high rounded-xl border border-outline-variant/30 text-xs text-on-surface-variant flex items-center justify-between group transition-colors">
+                        <span>💡 多益閱讀裡的 implement 可以用哪個字換掉？</span>
+                        <span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+                    </button>
+                </div>
+
+                <!-- RAG Result & Loading Overlay -->
+                <div id="rag-result-container" class="hidden mt-4">
+                    <!-- Loading View -->
+                    <div id="rag-loading-view" class="hidden p-8 text-center flex flex-col items-center justify-center space-y-3">
+                        <!-- Flipping Book Animation -->
+                        <div class="book-container w-16 h-12 relative flex items-center justify-center mb-2">
+                            <div class="w-8 h-12 bg-primary-fixed border border-primary rounded-l absolute left-0 origin-right"></div>
+                            <div class="w-8 h-12 bg-primary-fixed border border-primary rounded-r absolute right-0"></div>
+                            <div class="w-8 h-12 bg-primary border-l border-white/50 absolute left-0 flipping-page rounded-l"></div>
+                        </div>
+                        <span class="text-xs text-primary font-bold animate-pulse" id="rag-loading-text">正在翻閱後台文法書...</span>
+                    </div>
+
+                    <!-- Content View -->
+                    <div id="rag-content-view" class="hidden bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm relative overflow-hidden paper-texture">
+                        <!-- Binder Rings decoration -->
+                        <div class="w-full h-2 binder-rings border-b border-dashed border-outline-variant opacity-25 absolute top-0 left-0" style="background-size: 20px 100%; background-image: radial-gradient(circle, #717977 1px, transparent 1.5px);"></div>
+                        
+                        <div class="mt-2 text-left">
+                            <div class="flex justify-between items-center mb-3">
+                                <span id="rag-book-badge" class="bg-tertiary-fixed text-on-tertiary-fixed font-bold text-[10px] px-2.5 py-0.5 rounded-full border border-tertiary/10">《多益金色文法聖經》</span>
+                                <span id="rag-page-badge" class="text-xs font-bold text-error italic">Page 82</span>
+                            </div>
+                            <h5 id="rag-topic" class="font-bold text-on-surface text-sm mb-2 border-b border-dashed border-outline-variant pb-2">Although 與 Despite 的用法差異</h5>
+                            <p id="rag-summary" class="text-xs text-on-surface bg-primary-fixed/20 p-3 rounded-lg border-l-4 border-primary font-medium mb-3">
+                                Although 後面要接完整句子，而 Despite 後面只能接名詞短語。
+                            </p>
+                            <p id="rag-detailed" class="text-xs text-on-surface-variant leading-relaxed whitespace-pre-line font-body-md">
+                                詳細內容...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Weakness Quiz Modal (Forced interaction when making causative verb errors) -->
+    <div id="weakness-quiz-modal" class="fixed inset-0 bg-on-background/80 backdrop-blur-sm z-[100] hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="bg-surface-container-lowest p-8 rounded-2xl shadow-xl border-2 border-error w-full max-w-lg transform scale-95 transition-transform duration-300 mx-4 max-h-[90vh] flex flex-col animate-[fade-enter_300ms_ease-out]" id="weakness-quiz-content">
+            <div class="flex items-center gap-3 mb-6 shrink-0 border-b border-dashed border-outline-variant pb-4">
+                <div class="w-12 h-12 rounded-full bg-error-container text-error flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[32px]">warning</span>
+                </div>
+                <div>
+                    <h3 class="font-display-lg text-xl text-error font-bold flex items-center gap-2">
+                        AI 導師的弱點強化挑戰！
+                    </h3>
+                    <p class="text-xs text-on-surface-variant mt-0.5">系統偵測到您在<span class="font-bold text-error">「使役動詞」</span>已連續答錯 3 次</p>
+                </div>
+            </div>
+
+            <!-- Quiz Main Section -->
+            <div class="flex-1 overflow-y-auto pr-2 space-y-6 text-left">
+                <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant text-sm text-secondary font-correction-style leading-relaxed">
+                    💬 「哈囉！別氣餒。我已經為你翻閱了題庫，現場現做了 2 題全新的使役動詞變化題，逼你練習。完成後才能關閉唷！加油！」
+                </div>
+
+                <!-- Custom quiz question content -->
+                <div id="weakness-questions-container" class="space-y-6">
+                    <!-- Loaded dynamically via js -->
+                </div>
+            </div>
+
+            <!-- Quiz Footer Action -->
+            <div class="mt-6 pt-4 border-t border-dashed border-outline-variant shrink-0 flex justify-end">
+                <button id="weakness-submit-btn" onclick="window.app.submitWeaknessQuiz()" class="w-full py-4 bg-surface-container-high text-outline rounded-xl font-bold transition-all duration-200 cursor-not-allowed flex items-center justify-center gap-2" disabled>
+                    提交挑戰答案
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cross-lingual Association Card Modal (Polaroid effect) -->
+    <div id="cross-lingual-modal" class="fixed inset-0 bg-on-background/50 backdrop-blur-sm z-[100] hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="transform scale-95 transition-transform duration-300 mx-4 w-full max-w-sm" id="cross-lingual-content">
+            <!-- Polaroid Frame -->
+            <div class="polaroid-card relative overflow-hidden">
+                <!-- Pin sticker effect -->
+                <div class="absolute -top-1 left-1/2 -translate-x-1/2 w-12 h-4 bg-[#ffeb3b]/60 rotate-2 z-10 shadow-sm border border-[#ffeb3b]/40"></div>
+                
+                <div class="text-center pt-4">
+                    <span class="text-[10px] font-bold text-primary tracking-widest uppercase bg-primary-fixed px-3 py-1 rounded-full">AI 舉一反三 跨語言聯想卡</span>
+                    <h3 class="text-headline-md font-bold text-on-surface mt-6 mb-2" id="assoc-word-title">reject</h3>
+                    <p class="text-sm text-secondary italic mb-6 border-b border-dashed border-outline-variant pb-4" id="assoc-word-meaning">動詞 / 拒絕</p>
+                    
+                    <!-- Language Association Grid -->
+                    <div class="space-y-4 text-left px-2">
+                        <!-- Japanese -->
+                        <div class="bg-surface-container p-3 rounded-xl border border-outline-variant/30 flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-tertiary-fixed-variant bg-tertiary-fixed rounded px-1.5 py-0.5">日文</span>
+                                <span class="font-bold text-on-surface text-base ml-2" id="assoc-ja-val">ことわる</span>
+                            </div>
+                            <span class="text-xs text-outline italic" id="assoc-ja-pron-val">kotowaru</span>
+                        </div>
+                        
+                        <!-- Korean -->
+                        <div class="bg-surface-container p-3 rounded-xl border border-outline-variant/30 flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold text-on-secondary-fixed bg-secondary-fixed rounded px-1.5 py-0.5">韓文</span>
+                                <span class="font-bold text-on-surface text-base ml-2" id="assoc-ko-val">거절하다</span>
+                            </div>
+                            <span class="text-xs text-outline italic" id="assoc-ko-pron-val">geo-jeol-ha-da</span>
+                        </div>
+                    </div>
+
+                    <!-- Stamp Effect Decoration -->
+                    <div class="mt-8 flex justify-between items-center">
+                        <div class="stamp-effect font-display-lg text-sm border-2 px-2 py-0.5 rotate-[-8deg] opacity-60">LINKED</div>
+                        <button onclick="window.app.closeCrossLingualModal()" class="px-6 py-2.5 bg-primary text-on-primary text-xs font-bold rounded-lg hover:opacity-90 active:scale-95 transition-all shadow-sm">
+                            太棒了，一起記！
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
